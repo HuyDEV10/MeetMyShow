@@ -66,8 +66,9 @@ dependencies {
     implementation 'androidx.navigation:navigation-fragment-ktx:2.7.6'
     implementation 'androidx.navigation:navigation-ui-ktx:2.7.6'
 
-    // Razor pay
-    implementation 'com.razorpay:checkout:1.6.12'
+    // paypal
+    implementation 'com.paypal.sdk:paypal-android-sdk:2.14.6'
+
 
     // Thêm PayPal/Braintree SDK
 //    implementation 'com.braintreepayments.api:braintree:5.5.0'

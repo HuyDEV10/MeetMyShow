@@ -19,18 +19,29 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.materialsouk.meetmyshow.databinding.ActivityMainBinding
-
+import com.paypal.android.sdk.payments.PayPalConfiguration
+import com.paypal.android.sdk.payments.PayPalService
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
+
+    // Cấu hình PayPal (môi trường giả lập)
+    private val config: PayPalConfiguration = PayPalConfiguration()
+        .environment(PayPalConfiguration.ENVIRONMENT_NO_NETWORK)
+        .clientId("AeZuIcrHhumWJ3EeQ0XD8LgJoVnaCI7cNgHNjTSuO_Rov20UogaBtwJZbo4nw0hI9Duf3nnezyObIZxF") // Thay bằng Client ID của bạn
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
 
+        // Khởi động PayPalService
+        val intent = Intent(this, PayPalService::class.java)
+        intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, config)
+        startService(intent)
+
         setSupportActionBar(binding.appBarSecond.toolbar)
-//        binding.appBarSecond.toolbar.title = "View Movies"
 
         val drawerLayout: DrawerLayout = binding.drawerLayout
         val navView: NavigationView = binding.navView
@@ -40,25 +51,32 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_home, R.id.nav_gallery, R.id.nav_profile
             ), drawerLayout
         )
+
+        // Xử lý Logout
         navView.menu.findItem(R.id.nav_logout).setOnMenuItemClickListener {
             FirebaseAuth.getInstance().signOut()
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
             true
         }
+
+        // Load thông tin user vào header
         val headerView: View = navView.getHeaderView(0)
         FirebaseFirestore.getInstance().collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
             .get()
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    headerView.findViewById<TextView>(R.id.txtUserName).text = task.result["username"].toString()
-                    headerView.findViewById<TextView>(R.id.txtEmail).text = task.result["email_id"].toString()
+                    headerView.findViewById<TextView>(R.id.txtUserName).text =
+                        task.result["username"].toString()
+                    headerView.findViewById<TextView>(R.id.txtEmail).text =
+                        task.result["email_id"].toString()
                 } else {
                     val error: String = task.exception!!.message.toString()
                     Toast.makeText(this@MainActivity, error, Toast.LENGTH_LONG).show()
                 }
             }
+
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
     }
@@ -76,6 +94,7 @@ class MainActivity : AppCompatActivity() {
                 )
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -83,5 +102,11 @@ class MainActivity : AppCompatActivity() {
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.nav_host_fragment_content_second)
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+    }
+
+    override fun onDestroy() {
+        // Dừng PayPalService
+        stopService(Intent(this, PayPalService::class.java))
+        super.onDestroy()
     }
 }

@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">MeetMyShow</string>
-    <string name="api_key">Your razorpay Api Key</string>
+    <!-- Bạn lấy Client ID trong phần Dashboard -> Apps & Credentials -> Sandbox -->
+    <string name="paypal_client_id">AeZuIcrHhumWJ3EeQ0XD8LgJoVnaCI7cNgHNjTSuO_Rov20UogaBtwJZbo4nw0hI9Duf3nnezyObIZxF</string>
+    <string name="paypal_client_secret">EG7I5kAOlJ57qlwExjPve5bvWZ5-l4HVdMizS-lU0Xo4oBY8BzutN3kTkRJW2GKD-W_ev9GXVKQZL37o</string>
     <string name="loading">Loading…</string>
     <string name="title_activity_second">SecondActivity</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>

@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:hardwareAccelerated="false"
+        android:hardwareAccelerated="true"
         android:name=".MyApplication"
         android:allowBackup="true"
         android:icon="@mipmap/app_logo"
@@ -16,76 +16,27 @@
         android:theme="@style/Theme.OMTBSApp"
         tools:ignore="ExtraText">
 
-        <activity
-            android:name="com.materialsouk.meetmyshow.SeatingActivity"
-            android:exported="false" />
+        <activity android:name=".SeatingActivity" android:exported="false" />
+        <activity android:name=".CinemaActivity" android:exported="false" android:label="Select Cinema" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".MovieDetailsActivity" android:exported="false" />
+        <activity android:name=".LocationActivity" android:exported="false" android:label="@string/city" />
+        <activity android:name=".OTPActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:configChanges="uiMode" android:exported="true" />
 
+        <!-- ✅ PayPalWebActivity — thanh toán qua WebView, không cần SDK ngoài -->
         <activity
-            android:name="com.materialsouk.meetmyshow.CinemaActivity"
+            android:name=".PayPalWebActivity"
             android:exported="false"
-            android:label="Select Cinema" />
+            android:label="PayPal Checkout" />
 
-        <activity
-            android:name="com.materialsouk.meetmyshow.LoginActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.RegisterActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.MovieDetailsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.LocationActivity"
-            android:exported="false"
-            android:label="@string/city" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.OTPActivity"
-            android:exported="false" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.MainActivity"
-            android:configChanges="uiMode"
-            android:exported="true" />
-
-        <activity
-            android:name="com.materialsouk.meetmyshow.SplashActivity"
-            android:exported="true">
+        <activity android:name=".SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Razorpay -->
-        <receiver
-            android:name="com.razorpay.RzpTokenReceiver"
-            android:exported="false"
-            tools:replace="android:exported">
-            <intent-filter>
-                <action android:name="rzp.device_token.share" />
-            </intent-filter>
-        </receiver>
-
-        <activity
-            android:name="com.razorpay.CheckoutActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:exported="true"
-            android:theme="@style/CheckoutTheme">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <data
-                    android:host="rzp.io"
-                    android:scheme="io.rzp" />
-            </intent-filter>
-        </activity>
-
-        <meta-data
-            android:name="com.razorpay.ApiKey"
-            android:value="@string/api_key" />
 
     </application>
 

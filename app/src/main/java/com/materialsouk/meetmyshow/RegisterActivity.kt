@@ -124,7 +124,7 @@ class RegisterActivity : AppCompatActivity() {
                 updatePasswordState(false, state)
             }
             password.length < 8 -> {
-                textInputLayout.error = "Mật khẩu phải từ 8 ký tự"
+                textInputLayout.error = "Mật khẩ uphải từ 8 ký tự"
                 updatePasswordState(false, state)
             }
             else -> {

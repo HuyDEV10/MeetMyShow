@@ -99,6 +99,7 @@ class RegisterActivity : AppCompatActivity() {
         Intent(this, OTPActivity::class.java).apply {
             putExtra("email", binding.edEmailId.text.toString().trim())
             putExtra("username", binding.edUserName.text.toString().trim())
+            putExtra("password", binding.edPassword.text.toString())
             putExtra("phone_no", phone)
             startActivity(this)
         }

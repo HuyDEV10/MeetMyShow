@@ -5,22 +5,22 @@ import android.graphics.Canvas
 import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
-import android.widget.ImageView
+import androidx.appcompat.widget.AppCompatImageView
 
-class RoundShapeImageview : ImageView {
+class RoundShapeImageview : AppCompatImageView {
     private var path: Path? = null
     private var radius = 18.0f
-    private var rect: RectF? = null
+    private var rect = RectF()
 
-    constructor(context: Context?) : super(context) {
+    constructor(context: Context) : super(context) {
         init()
     }
 
-    constructor(context: Context?, attributeSet: AttributeSet?) : super(context, attributeSet) {
+    constructor(context: Context, attributeSet: AttributeSet?) : super(context, attributeSet) {
         init()
     }
 
-    constructor(context: Context?, attributeSet: AttributeSet?, i: Int) : super(
+    constructor(context: Context, attributeSet: AttributeSet?, i: Int) : super(
         context,
         attributeSet,
         i
@@ -32,13 +32,15 @@ class RoundShapeImageview : ImageView {
         path = Path()
     }
 
-    public override fun onDraw(canvas: Canvas) {
-        rect = RectF(0.0f, 0.0f, width.toFloat(), height.toFloat())
+    override fun onDraw(canvas: Canvas) {
+        rect.set(0.0f, 0.0f, width.toFloat(), height.toFloat())
         val path2 = path
-        val rectF = rect
         val f = radius
-        path2!!.addRoundRect(rectF!!, f, f, Path.Direction.CW)
-        canvas.clipPath(path!!)
+        path2?.let {
+            it.reset()
+            it.addRoundRect(rect, f, f, Path.Direction.CW)
+            canvas.clipPath(it)
+        }
         super.onDraw(canvas)
     }
 }
